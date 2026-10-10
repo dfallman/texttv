@@ -263,9 +263,11 @@ SVT's numbering. The terminal must be at least 41 columns × 26 rows.
 
 ## Config file
 
-Optional. Read from `$XDG_CONFIG_HOME/texttv/config.yaml` (defaults to
-`~/.config/texttv/config.yaml`). CLI flags always win; missing keys fall back
-to built-in defaults; unknown keys are an error.
+Optional. Read from your platform's config directory: `~/Library/Application
+Support/texttv/config.yaml` on macOS, `$XDG_CONFIG_HOME/texttv/config.yaml`
+(defaults to `~/.config/texttv/config.yaml`) on Linux, and
+`%APPDATA%\texttv\config.yaml` on Windows. CLI flags always win; missing keys
+fall back to built-in defaults; unknown keys are an error.
 
 ```yaml
 # All fields optional. Lines below show the built-in defaults.

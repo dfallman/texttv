@@ -92,9 +92,9 @@ pub struct Args {
     #[arg(value_parser = parse_page)]
     pub page: Option<u16>,
 
-    /// Rendering mode. If unset, picks `auto` on terminals with high-quality
-    /// graphics protocols (Kitty, Ghostty, WezTerm) and `teletext` everywhere
-    /// else (iTerm2, Apple Terminal, Alacritty, etc.).
+    /// Rendering mode. If unset, picks `auto` on terminals with a native
+    /// graphics protocol (Kitty, Ghostty, WezTerm, iTerm2) and `teletext`
+    /// everywhere else (Apple Terminal, Alacritty, Windows Terminal, etc.).
     #[arg(long, value_enum)]
     pub mode: Option<Mode>,
 
