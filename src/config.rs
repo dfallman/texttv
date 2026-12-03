@@ -33,7 +33,7 @@ impl Config {
         }
         let body = std::fs::read_to_string(&path)
             .with_context(|| format!("reading {}", path.display()))?;
-        let cfg: Self = serde_yaml_ng::from_str(&body)
+        let cfg: Self = serde_saphyr::from_str(&body)
             .with_context(|| format!("parsing {}", path.display()))?;
         Ok(cfg)
     }
@@ -57,7 +57,7 @@ mod tests {
 
     #[test]
     fn empty_yaml_yields_defaults() {
-        let cfg: Config = serde_yaml_ng::from_str("").unwrap_or_default();
+        let cfg: Config = serde_saphyr::from_str("").expect("empty file is valid");
         assert!(cfg.mode.is_none());
         assert!(cfg.size.is_none());
         assert!(cfg.source.is_none());
@@ -74,7 +74,7 @@ no_color: true
 verbose: true
 padding: false
 ";
-        let cfg: Config = serde_yaml_ng::from_str(yaml).expect("parse");
+        let cfg: Config = serde_saphyr::from_str(yaml).expect("parse");
         assert_eq!(cfg.mode, Some(Mode::Teletext));
         assert_eq!(cfg.size, Some(Size::Large));
         assert_eq!(cfg.source, Some(Source::TexttvNu));
@@ -86,7 +86,7 @@ padding: false
     #[test]
     fn unknown_keys_are_rejected() {
         let yaml = "bogus_key: 1\n";
-        let err = serde_yaml_ng::from_str::<Config>(yaml).unwrap_err();
+        let err = serde_saphyr::from_str::<Config>(yaml).unwrap_err();
         let msg = err.to_string().to_lowercase();
         assert!(msg.contains("unknown") || msg.contains("bogus"));
     }
