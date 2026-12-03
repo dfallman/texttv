@@ -1323,7 +1323,7 @@ dependencies = [
 
 [[package]]
 name = "texttv"
-version = "0.1.11"
+version = "0.1.12"
 dependencies = [
  "anyhow",
  "base64 0.23.1",
