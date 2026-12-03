@@ -33,8 +33,8 @@ impl Config {
         }
         let body = std::fs::read_to_string(&path)
             .with_context(|| format!("reading {}", path.display()))?;
-        let cfg: Self = serde_saphyr::from_str(&body)
-            .with_context(|| format!("parsing {}", path.display()))?;
+        let cfg: Self =
+            serde_saphyr::from_str(&body).with_context(|| format!("parsing {}", path.display()))?;
         Ok(cfg)
     }
 
