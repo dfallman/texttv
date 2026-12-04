@@ -12,8 +12,30 @@ env:
   CARGO_TERM_COLOR: always
 
 jobs:
+  # Create the release, with its notes, exactly once. The build jobs only
+  # upload their archives to it: if each of them asked action-gh-release to
+  # generate notes, it would append another copy to the body every time.
+  release:
+    name: create release
+    runs-on: ubuntu-latest
+    steps:
+      - name: create release with generated notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="${GITHUB_REF_NAME}"
+          # On a re-run the release already exists: keep its notes as they are.
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            echo "Release $tag already exists; leaving it as it is."
+          else
+            gh release create "$tag" --repo "$GITHUB_REPOSITORY" \
+              --verify-tag --title "$tag" --generate-notes
+          fi
+
   build:
     name: build (${{ matrix.target }})
+    needs: release
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -78,7 +100,6 @@ jobs:
         uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
         with:
           files: ${{ env.ASSET }}
-          generate_release_notes: true
           fail_on_unmatched_files: true
 
   homebrew:
